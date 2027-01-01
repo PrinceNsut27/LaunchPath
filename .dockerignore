@@ -1,0 +1,16 @@
+.git/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.local
+*.db
+*.sqlite3
+docs/
+tests/
+README.md
+goal.md
+sofar.md
+task.md
