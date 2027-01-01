@@ -198,12 +198,15 @@ awaiting approval before implementation begins:
     migrations `0001` through `0005`.
 
 ### GitHub, Streamlit Cloud & UI Polish
--   **Streamlit SaaS UI Redesign:** Added `.streamlit/config.toml` and
-    `frontend/components/theme.py` for clean SaaS typography, card
-    borders, and color hierarchy; removed excessive emojis; refined
-    landing, sign-in, registration, sidebar, dashboard, and AI Coach
-    copy; added `st.secrets` support in `frontend/config.py` and
-    self-bootstrapping `sys.path` in `frontend/app.py`.
+-   **Centralised Design System & Component Primitives:** Replaced
+    ad-hoc styles with a single-source-of-truth token file
+    (`frontend/theme.py`) defining exact colour, typography (Inter),
+    4px spacing, radius, shadow, layout, and Plotly chart tokens;
+    aligned `.streamlit/config.toml`; created reusable components in
+    `frontend/components/common/ui.py` (`TopNavigation`, `HeroSection`,
+    `WorkflowOverview`, `WelcomeHeader`, `KPIGrid`, `StatusBadge`,
+    `EmptyState`, `AnalyticsChart`, `FunnelChart`, etc.); and refactored
+    all frontend views to eliminate hardcoded hex colours.
 -   **Streamlit Community Cloud & GitHub Readiness:** Created root
     `requirements.txt`, `.streamlit/secrets.toml.example`, comprehensive
     `.gitignore`, and `.github/workflows/ci.yml` (syntax check, 30

@@ -8,6 +8,7 @@ import streamlit as st
 
 from api_client import APIClientError
 from components.badges import render_evidence_badge, render_synthetic_demo_banner
+from components.common import FunnelChart
 from state import get_client
 
 EVIDENCE_STATUS_OPTIONS = ["verified", "partially_validated", "assumption", "unverified"]
@@ -440,16 +441,8 @@ def _render_sizing_tab(client, venture_id: str) -> None:
             m2.metric("SAM", f"${sam:,.0f}")
             m3.metric("SOM", f"${som:,.0f}")
 
-            fig = go.Figure(
-                go.Funnel(
-                    y=["TAM (Total)", "SAM (Serviceable)", "SOM (Obtainable)"],
-                    x=[tam, sam, som],
-                    textinfo="value",
-                    marker={"color": ["#2563EB", "#0D9488", "#16A34A"]},
-                )
-            )
-            fig.update_layout(
+            FunnelChart(
+                ["TAM (Total)", "SAM (Serviceable)", "SOM (Obtainable)"],
+                [tam, sam, som],
                 height=320,
-                margin=dict(l=10, r=10, t=20, b=10),
             )
-            st.plotly_chart(fig, use_container_width=True)

@@ -8,7 +8,9 @@ import streamlit as st
 
 from api_client import APIClientError
 from components.badges import render_evidence_badge, render_synthetic_demo_banner
+from components.common import AnalyticsChart
 from state import get_client
+import theme
 
 EXP_TYPES = ["landing_page", "cold_outreach", "campus_event", "social_content", "concierge", "waitlist", "paid_ads"]
 EXP_STATUSES = ["planned", "running", "completed", "cancelled"]
@@ -345,9 +347,9 @@ def _render_funnel_analytics_tab(client, venture_id: str) -> None:
 
         fig_ch = go.Figure(
             data=[
-                go.Bar(name="Leads", x=[c["channel"] for c in ch_rows], y=[c["leads"] for c in ch_rows], marker_color="#2563EB"),
-                go.Bar(name="Conversions", x=[c["channel"] for c in ch_rows], y=[c["conversions"] for c in ch_rows], marker_color="#16A34A"),
+                go.Bar(name="Leads", x=[c["channel"] for c in ch_rows], y=[c["leads"] for c in ch_rows], marker_color=theme.PRIMARY),
+                go.Bar(name="Conversions", x=[c["channel"] for c in ch_rows], y=[c["conversions"] for c in ch_rows], marker_color=theme.SUCCESS),
             ]
         )
-        fig_ch.update_layout(barmode="group", height=240, margin=dict(l=10, r=10, t=20, b=10))
-        st.plotly_chart(fig_ch, use_container_width=True)
+        fig_ch.update_layout(barmode="group")
+        AnalyticsChart(fig_ch, height=240)

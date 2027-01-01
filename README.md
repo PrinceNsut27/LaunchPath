@@ -103,9 +103,12 @@ LaunchPath/
 ├── frontend/
 │   ├── app.py                    # Streamlit entrypoint
 │   ├── config.py                 # Reads st.secrets or environment variables
+│   ├── theme.py                  # Centralised design tokens & global SaaS theme
 │   ├── api_client.py             # Typed httpx client for FastAPI
 │   ├── state.py                  # Session state helpers
-│   ├── components/               # Theme, badges, auth, sidebar, dashboard, stages 1-7 & AI
+│   ├── components/
+│   │   ├── common/               # Reusable primitives (StatusBadge, KPIGrid, EmptyState, Charts)
+│   │   └── *.py                  # Auth, sidebar, dashboard, stages 1-7 & AI assistant
 │   └── requirements.txt
 ├── docs/                         # PRD, User Journey, Architecture, Schema, UI Plan, Deployment, Report
 ├── tests/                        # 30 automated pytest tests

@@ -7,6 +7,7 @@ import streamlit as st
 from api_client import APIClientError
 from components.badges import status_dot
 from state import clear_session, get_client
+import theme
 
 STAGE_NAV_ITEMS: list[tuple[str, str]] = [
     ("overview", "Dashboard"),
@@ -30,8 +31,8 @@ def render_sidebar(
 
     with st.sidebar:
         st.markdown(
-            "<div style='font-size:1.15rem;font-weight:700;color:#0F172A;'>LaunchPath</div>"
-            "<div style='font-size:0.8rem;color:#64748B;margin-bottom:8px;'>From Idea to First Customers</div>",
+            f"<div style='font-size:{theme.FONT_SIZE_LG};font-weight:{theme.FONT_WEIGHT_BOLD};color:{theme.NAVY};'>LaunchPath</div>"
+            f"<div style='font-size:{theme.FONT_SIZE_XS};color:{theme.MUTED};margin-bottom:{theme.SPACE_2};'>From Idea to First Customers</div>",
             unsafe_allow_html=True,
         )
 

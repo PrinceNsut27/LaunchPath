@@ -30,8 +30,8 @@ from components.incubation_views import render_incubation_module
 from components.market_views import render_market_module
 from components.mvp_views import render_mvp_module
 from components.sidebar import render_sidebar
-from components.theme import inject_saas_theme
 from state import clear_session, get_client, init_session_state, is_authenticated
+from theme import inject_global_theme
 
 st.set_page_config(
     page_title="LaunchPath — From Idea to First Customers",
@@ -41,7 +41,7 @@ st.set_page_config(
 
 
 def main() -> None:
-    inject_saas_theme()
+    inject_global_theme()
     init_session_state()
 
     if not is_authenticated():

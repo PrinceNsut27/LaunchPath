@@ -8,7 +8,9 @@ import streamlit as st
 
 from api_client import APIClientError
 from components.badges import render_synthetic_demo_banner
+from components.common import AnalyticsChart
 from state import get_client
+import theme
 
 EVIDENCE_SOURCE_OPTIONS = [
     "founder_assumption",
@@ -139,45 +141,45 @@ def render_financial_module(venture: dict[str, Any]) -> None:
 
         with t_rev:
             fig_rev = go.Figure()
-            fig_rev.add_trace(go.Scatter(x=months, y=[p["revenue"] for p in opt["monthly_forecast"]], name="Optimistic Revenue", line=dict(color="#16A34A", dash="dot")))
-            fig_rev.add_trace(go.Scatter(x=months, y=[p["revenue"] for p in base["monthly_forecast"]], name="Base Revenue", line=dict(color="#2563EB", width=3)))
-            fig_rev.add_trace(go.Scatter(x=months, y=[p["revenue"] for p in cons["monthly_forecast"]], name="Conservative Revenue", line=dict(color="#D97706", dash="dash")))
-            fig_rev.update_layout(title="12-Month Projected Revenue by Scenario", xaxis_title="Month", yaxis_title="USD", height=270, margin=dict(l=15, r=15, t=35, b=15))
-            st.plotly_chart(fig_rev, use_container_width=True)
+            fig_rev.add_trace(go.Scatter(x=months, y=[p["revenue"] for p in opt["monthly_forecast"]], name="Optimistic Revenue", line=dict(color=theme.SUCCESS, dash="dot")))
+            fig_rev.add_trace(go.Scatter(x=months, y=[p["revenue"] for p in base["monthly_forecast"]], name="Base Revenue", line=dict(color=theme.PRIMARY, width=3)))
+            fig_rev.add_trace(go.Scatter(x=months, y=[p["revenue"] for p in cons["monthly_forecast"]], name="Conservative Revenue", line=dict(color=theme.WARNING, dash="dash")))
+            fig_rev.update_layout(title="12-Month Projected Revenue by Scenario", xaxis_title="Month", yaxis_title="USD")
+            AnalyticsChart(fig_rev, height=270)
 
             fig_exp = go.Figure()
-            fig_exp.add_trace(go.Bar(x=months, y=[p["cogs"] for p in base["monthly_forecast"]], name="COGS", marker_color="#6B7280"))
-            fig_exp.add_trace(go.Bar(x=months, y=[p["acquisition_spend"] for p in base["monthly_forecast"]], name="Acquisition Spend", marker_color="#D97706"))
-            fig_exp.add_trace(go.Bar(x=months, y=[p["operating_expenses"] for p in base["monthly_forecast"]], name="Fixed OpEx", marker_color="#DC2626"))
-            fig_exp.update_layout(barmode="stack", title="Base Scenario — Monthly Expense Forecast", xaxis_title="Month", yaxis_title="USD", height=260, margin=dict(l=15, r=15, t=35, b=15))
-            st.plotly_chart(fig_exp, use_container_width=True)
+            fig_exp.add_trace(go.Bar(x=months, y=[p["cogs"] for p in base["monthly_forecast"]], name="COGS", marker_color=theme.MUTED))
+            fig_exp.add_trace(go.Bar(x=months, y=[p["acquisition_spend"] for p in base["monthly_forecast"]], name="Acquisition Spend", marker_color=theme.WARNING))
+            fig_exp.add_trace(go.Bar(x=months, y=[p["operating_expenses"] for p in base["monthly_forecast"]], name="Fixed OpEx", marker_color=theme.DANGER))
+            fig_exp.update_layout(barmode="stack", title="Base Scenario — Monthly Expense Forecast", xaxis_title="Month", yaxis_title="USD")
+            AnalyticsChart(fig_exp, height=260)
 
         with t_be:
             c_be1, c_be2 = st.columns(2)
             with c_be1:
                 fig_be = go.Figure()
-                fig_be.add_trace(go.Scatter(x=months, y=[p["revenue"] for p in base["monthly_forecast"]], name="Monthly Revenue", line=dict(color="#16A34A", width=3)))
-                fig_be.add_trace(go.Scatter(x=months, y=[p["total_expenses"] for p in base["monthly_forecast"]], name="Total Expenses", line=dict(color="#DC2626", width=3)))
-                fig_be.update_layout(title="Break-Even Trajectory (Base)", xaxis_title="Month", yaxis_title="USD", height=300, margin=dict(l=10, r=10, t=35, b=10))
-                st.plotly_chart(fig_be, use_container_width=True)
+                fig_be.add_trace(go.Scatter(x=months, y=[p["revenue"] for p in base["monthly_forecast"]], name="Monthly Revenue", line=dict(color=theme.SUCCESS, width=3)))
+                fig_be.add_trace(go.Scatter(x=months, y=[p["total_expenses"] for p in base["monthly_forecast"]], name="Total Expenses", line=dict(color=theme.DANGER, width=3)))
+                fig_be.update_layout(title="Break-Even Trajectory (Base)", xaxis_title="Month", yaxis_title="USD")
+                AnalyticsChart(fig_be, height=300)
             with c_be2:
                 fig_cl = go.Figure(
                     data=[
-                        go.Bar(name="CAC", x=["Conservative", "Base", "Optimistic"], y=[cons["cac"], base["cac"], opt["cac"]], marker_color="#DC2626"),
-                        go.Bar(name="LTV", x=["Conservative", "Base", "Optimistic"], y=[cons["ltv"], base["ltv"], opt["ltv"]], marker_color="#16A34A"),
+                        go.Bar(name="CAC", x=["Conservative", "Base", "Optimistic"], y=[cons["cac"], base["cac"], opt["cac"]], marker_color=theme.DANGER),
+                        go.Bar(name="LTV", x=["Conservative", "Base", "Optimistic"], y=[cons["ltv"], base["ltv"], opt["ltv"]], marker_color=theme.SUCCESS),
                     ]
                 )
-                fig_cl.update_layout(barmode="group", title="CAC vs. LTV by Scenario", yaxis_title="USD", height=300, margin=dict(l=10, r=10, t=35, b=10))
-                st.plotly_chart(fig_cl, use_container_width=True)
+                fig_cl.update_layout(barmode="group", title="CAC vs. LTV by Scenario", yaxis_title="USD")
+                AnalyticsChart(fig_cl, height=300)
 
         with t_runway:
             fig_run = go.Figure()
-            fig_run.add_trace(go.Scatter(x=months, y=[p["ending_cash"] for p in opt["monthly_forecast"]], name="Optimistic Cash", line=dict(color="#16A34A")))
-            fig_run.add_trace(go.Scatter(x=months, y=[p["ending_cash"] for p in base["monthly_forecast"]], name="Base Cash", line=dict(color="#2563EB", width=3)))
-            fig_run.add_trace(go.Scatter(x=months, y=[p["ending_cash"] for p in cons["monthly_forecast"]], name="Conservative Cash", line=dict(color="#DC2626", dash="dash")))
-            fig_run.add_hline(y=0, line_dash="dot", line_color="#111827")
-            fig_run.update_layout(title="12-Month Projected Cash Runway", xaxis_title="Month", yaxis_title="Ending Cash (USD)", height=320, margin=dict(l=15, r=15, t=35, b=15))
-            st.plotly_chart(fig_run, use_container_width=True)
+            fig_run.add_trace(go.Scatter(x=months, y=[p["ending_cash"] for p in opt["monthly_forecast"]], name="Optimistic Cash", line=dict(color=theme.SUCCESS)))
+            fig_run.add_trace(go.Scatter(x=months, y=[p["ending_cash"] for p in base["monthly_forecast"]], name="Base Cash", line=dict(color=theme.PRIMARY, width=3)))
+            fig_run.add_trace(go.Scatter(x=months, y=[p["ending_cash"] for p in cons["monthly_forecast"]], name="Conservative Cash", line=dict(color=theme.DANGER, dash="dash")))
+            fig_run.add_hline(y=0, line_dash="dot", line_color=theme.NAVY)
+            fig_run.update_layout(title="12-Month Projected Cash Runway", xaxis_title="Month", yaxis_title="Ending Cash (USD)")
+            AnalyticsChart(fig_run, height=320)
 
         with t_scen:
             scen_df = pd.DataFrame(
@@ -200,12 +202,12 @@ def render_financial_module(venture: dict[str, Any]) -> None:
 
             fig_sc = go.Figure(
                 data=[
-                    go.Bar(name="Year-1 Revenue", x=["Conservative", "Base", "Optimistic"], y=[cons["year_1_total_revenue"], base["year_1_total_revenue"], opt["year_1_total_revenue"]], marker_color="#2563EB"),
-                    go.Bar(name="Year-1 Expenses", x=["Conservative", "Base", "Optimistic"], y=[cons["year_1_total_expenses"], base["year_1_total_expenses"], opt["year_1_total_expenses"]], marker_color="#D97706"),
+                    go.Bar(name="Year-1 Revenue", x=["Conservative", "Base", "Optimistic"], y=[cons["year_1_total_revenue"], base["year_1_total_revenue"], opt["year_1_total_revenue"]], marker_color=theme.PRIMARY),
+                    go.Bar(name="Year-1 Expenses", x=["Conservative", "Base", "Optimistic"], y=[cons["year_1_total_expenses"], base["year_1_total_expenses"], opt["year_1_total_expenses"]], marker_color=theme.WARNING),
                 ]
             )
-            fig_sc.update_layout(barmode="group", title="Scenario Comparison: Year-1 Revenue vs. Expenses", yaxis_title="USD", height=270, margin=dict(l=15, r=15, t=35, b=15))
-            st.plotly_chart(fig_sc, use_container_width=True)
+            fig_sc.update_layout(barmode="group", title="Scenario Comparison: Year-1 Revenue vs. Expenses", yaxis_title="USD")
+            AnalyticsChart(fig_sc, height=270)
 
         with t_formulas:
             st.markdown(

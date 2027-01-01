@@ -9,7 +9,9 @@ import streamlit as st
 
 from api_client import APIClientError
 from components.badges import render_evidence_badge, render_synthetic_demo_banner
+from components.common import AnalyticsChart
 from state import get_client
+import theme
 
 MOSCOW_OPTIONS = ["must", "should", "could", "wont"]
 DEV_STATUS_OPTIONS = ["backlog", "in_progress", "in_review", "done"]
@@ -265,10 +267,9 @@ def _render_priority_matrix_tab(analysis: dict[str, Any]) -> None:
         range_x=[0.5, 5.5],
         range_y=[0.5, 5.5],
     )
-    fig.add_hline(y=3.5, line_dash="dot", line_color="#9CA3AF")
-    fig.add_vline(x=2.5, line_dash="dot", line_color="#9CA3AF")
-    fig.update_layout(height=380, margin=dict(l=20, r=20, t=40, b=20))
-    st.plotly_chart(fig, use_container_width=True)
+    fig.add_hline(y=3.5, line_dash="dot", line_color=theme.MUTED)
+    fig.add_vline(x=2.5, line_dash="dot", line_color=theme.MUTED)
+    AnalyticsChart(fig, height=380)
 
     st.subheader("Ranked Feature Backlog")
     st.dataframe(df, use_container_width=True, hide_index=True)

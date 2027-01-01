@@ -12,7 +12,18 @@ from components.badges import (
     render_synthetic_demo_banner,
     status_dot_html,
 )
+from components.common import (
+    AnalyticsChart,
+    DataTable,
+    EmptyState,
+    FunnelChart,
+    KPIGrid,
+    MilestoneCard,
+    PendingTasksPanel,
+    WelcomeHeader,
+)
 from state import get_client
+import theme
 
 
 def render_workspace_entry_point() -> None:
@@ -126,31 +137,19 @@ def render_founder_dashboard(venture: dict[str, Any]) -> None:
     """Main Founder Overview Dashboard displaying core startup & discovery KPIs."""
     render_synthetic_demo_banner(venture)
 
-    header_left, header_right = st.columns([3, 1])
-    with header_left:
-        st.title(venture["name"])
-        meta_bits = []
-        if venture.get("industry"):
-            meta_bits.append(f"**Industry:** {venture['industry']}")
-        meta_bits.append(f"**Stage:** {venture['stage'].replace('_', ' ').title()}")
-        st.caption(" · ".join(meta_bits))
-        st.markdown(f"*{venture['one_liner']}*")
-        if venture.get("business_idea"):
-            st.write(venture["business_idea"])
-    with header_right:
-        summary = venture["summary"]
-        st.metric("Startup Progress", f"{summary['overall_progress_pct']}%")
-        st.progress(min(max(summary["overall_progress_pct"] / 100.0, 0.0), 1.0))
-
     summary = venture["summary"]
+    WelcomeHeader(venture, summary["overall_progress_pct"])
 
     # Top KPI Strip matching Phase 3 & Phase 4 Dashboard requirements
-    k1, k2, k3, k4, k5 = st.columns(5)
-    k1.metric("Total Startups", summary["total_startups"])
-    k2.metric("Customer Personas", summary["personas_count"])
-    k3.metric("Interviews Completed", f"{summary['interviews_logged']} / 5")
-    k4.metric("Competitors Mapped", summary["competitors_mapped"])
-    k5.metric("Business Model", f"{summary['canvas_blocks_filled']}/9 ({summary['business_model_completeness_pct']}%)")
+    KPIGrid(
+        [
+            ("Total Startups", summary["total_startups"]),
+            ("Customer Personas", summary["personas_count"]),
+            ("Interviews Completed", f"{summary['interviews_logged']} / 5"),
+            ("Competitors Mapped", summary["competitors_mapped"]),
+            ("Business Model", f"{summary['canvas_blocks_filled']}/9 ({summary['business_model_completeness_pct']}%)"),
+        ]
+    )
 
     st.info(f"**Next recommended action:** {summary['next_recommended_action']}")
 
@@ -173,12 +172,12 @@ def render_founder_dashboard(venture: dict[str, Any]) -> None:
                             comp_by_type.get("indirect", 0),
                             comp_by_type.get("workaround", 0),
                         ],
-                        marker_color=["#2563EB", "#7C3AED", "#6B7280"],
+                        marker_color=[theme.PRIMARY, theme.INFO, theme.MUTED],
                     )
                 ]
             )
-            fig_comp.update_layout(height=210, margin=dict(l=10, r=10, t=10, b=10), yaxis_title="Count")
-            st.plotly_chart(fig_comp, use_container_width=True)
+            fig_comp.update_layout(yaxis_title="Count")
+            AnalyticsChart(fig_comp, height=210)
             comp_rows = [
                 {
                     "Competitor": c["name"],
@@ -199,16 +198,7 @@ def render_founder_dashboard(venture: dict[str, Any]) -> None:
             st.metric("TAM (Total)", f"${mo['tam_usd']:,.0f}")
             st.metric("SAM (Serviceable)", f"${mo['sam_usd']:,.0f}")
             st.metric("SOM (Obtainable)", f"${mo['som_usd']:,.0f}")
-            fig_funnel = go.Figure(
-                go.Funnel(
-                    y=["TAM", "SAM", "SOM"],
-                    x=[mo["tam_usd"], mo["sam_usd"], mo["som_usd"]],
-                    textinfo="value",
-                    marker={"color": ["#2563EB", "#0D9488", "#16A34A"]},
-                )
-            )
-            fig_funnel.update_layout(height=210, margin=dict(l=10, r=10, t=10, b=10))
-            st.plotly_chart(fig_funnel, use_container_width=True)
+            FunnelChart(["TAM", "SAM", "SOM"], [mo["tam_usd"], mo["sam_usd"], mo["som_usd"]], height=210)
 
     with m_right:
         st.subheader("Key Market Insights")
@@ -258,12 +248,12 @@ def render_founder_dashboard(venture: dict[str, Any]) -> None:
                     go.Bar(
                         x=["Must", "Should", "Could", "Won't"],
                         y=[pr.get("must", 0), pr.get("should", 0), pr.get("could", 0), pr.get("wont", 0)],
-                        marker_color=["#DC2626", "#D97706", "#2563EB", "#6B7280"],
+                        marker_color=[theme.DANGER, theme.WARNING, theme.PRIMARY, theme.MUTED],
                     )
                 ]
             )
-            fig_prio.update_layout(height=200, margin=dict(l=10, r=10, t=10, b=10), yaxis_title="Features")
-            st.plotly_chart(fig_prio, use_container_width=True)
+            fig_prio.update_layout(yaxis_title="Features")
+            AnalyticsChart(fig_prio, height=200)
 
     with p5_mid:
         st.subheader("Acquisition Experiments & Funnel")
@@ -365,11 +355,7 @@ def render_founder_dashboard(venture: dict[str, Any]) -> None:
                     render_evidence_badge("founder_assumption", pp["evidence_status"])
 
         st.subheader("Pending Discovery Activities")
-        if not summary["pending_discovery_activities"]:
-            st.success("Core discovery checklist complete! Ready for Market & MVP stages.")
-        else:
-            for item in summary["pending_discovery_activities"]:
-                st.markdown(f"- [ ] {item}")
+        PendingTasksPanel(summary["pending_discovery_activities"])
 
         st.subheader("7-Stage Venture Readiness")
         for stage_item in summary["stage_readiness"]:
@@ -378,7 +364,7 @@ def render_founder_dashboard(venture: dict[str, Any]) -> None:
                 with c_title:
                     st.markdown(
                         f"{status_dot_html(stage_item['status'])}**{stage_item['label']}**  \n"
-                        f"<span style='color:#64748B;font-size:0.88rem;'>{stage_item['summary']}</span>",
+                        f"<span style='color:{theme.MUTED};font-size:{theme.FONT_SIZE_SM};'>{stage_item['summary']}</span>",
                         unsafe_allow_html=True,
                     )
                 with c_btn:
@@ -403,16 +389,12 @@ def render_founder_dashboard(venture: dict[str, Any]) -> None:
                 status_counts.get("assumption", 0),
                 status_counts.get("unverified", 0),
             ]
-            colors = ["#16A34A", "#2563EB", "#D97706", "#6B7280"]
+            colors = [theme.SUCCESS, theme.INFO, theme.WARNING, theme.MUTED]
             fig = go.Figure(
                 data=[go.Bar(x=labels, y=values, marker_color=colors)]
             )
-            fig.update_layout(
-                height=290,
-                margin=dict(l=15, r=15, t=20, b=20),
-                yaxis_title="Findings",
-            )
-            st.plotly_chart(fig, use_container_width=True)
+            fig.update_layout(yaxis_title="Findings")
+            AnalyticsChart(fig, height=290)
 
         with st.expander("Edit Startup Details", expanded=False):
             with st.form("edit_venture_meta"):
