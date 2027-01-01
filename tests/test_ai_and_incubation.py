@@ -6,7 +6,6 @@ from fastapi.testclient import TestClient
 import httpx
 import pytest
 
-from app.config import get_settings
 from app.exceptions import AppError
 from app.services.ai_coach_service import _call_external_llm
 

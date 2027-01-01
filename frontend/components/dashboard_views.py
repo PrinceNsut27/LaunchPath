@@ -14,33 +14,6 @@ from components.badges import (
 )
 from state import get_client
 
-STAGE_METADATA: dict[str, tuple[str, str]] = {
-    "market": (
-        "Stage 2: Market & Competitive Landscape",
-        "What are customers using today, and how large is the realistic addressable market?",
-    ),
-    "canvas": (
-        "Stage 3: Business Model Canvas",
-        "How does the venture create, deliver, and capture value?",
-    ),
-    "mvp": (
-        "Stage 4: MVP Scope & Feature Prioritization",
-        "What is the simplest testable version of the product tied to customer pains?",
-    ),
-    "gtm": (
-        "Stage 5: Go-To-Market & First-Customer Experiments",
-        "How will you reach and test demand with your first real customers?",
-    ),
-    "financials": (
-        "Stage 6: Business Health & Unit Economics",
-        "Do pricing, acquisition costs, margins, and cash runway make sense?",
-    ),
-    "incubation": (
-        "Stage 7: Incubation Progress, Mentor Review & Venture Brief",
-        "What should you work on over the next 30/60/90 days, and what evidence supports your brief?",
-    ),
-}
-
 
 def render_workspace_entry_point() -> None:
     """First-run launcher when a founder has no ventures yet."""
@@ -482,19 +455,3 @@ def render_founder_dashboard(venture: dict[str, Any]) -> None:
                     st.rerun()
                 except APIClientError as exc:
                     st.error(exc.message)
-
-
-def render_stage_placeholder(stage_key: str, venture: dict[str, Any]) -> None:
-    """Clean workspace entry point for Stages 2-7 until subsequent phases are built."""
-    render_synthetic_demo_banner(venture)
-    title, question = STAGE_METADATA.get(stage_key, ("Workspace Stage", ""))
-    st.title(title)
-    st.caption(f"**Guiding Question:** {question}")
-    st.info(
-        "The PostgreSQL schema and workspace foundation for this module are in place. "
-        "Interactive forms, analytics, and AI coaching for this stage will be implemented in the next phase.",
-        icon="🛠️",
-    )
-    if st.button("← Return to Venture Overview"):
-        st.session_state["active_nav"] = "overview"
-        st.rerun()

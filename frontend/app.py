@@ -21,7 +21,6 @@ from components.canvas_views import render_canvas_module
 from components.dashboard_views import (
     render_founder_dashboard,
     render_new_venture_page,
-    render_stage_placeholder,
     render_workspace_entry_point,
 )
 from components.discovery_views import render_discovery_module
@@ -106,7 +105,7 @@ def main() -> None:
     elif active_nav == "ai_assistant":
         render_ai_assistant_module(active_venture_detail)
     else:
-        render_stage_placeholder(active_nav, active_venture_detail)
+        render_founder_dashboard(active_venture_detail)
 
 
 if __name__ == "__main__":

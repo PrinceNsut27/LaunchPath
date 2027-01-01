@@ -47,6 +47,7 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 
 # 3. Verify backend health
 curl http://localhost:8000/api/v1/health
+
 ```
 
 ---

@@ -31,7 +31,7 @@ jobs:
 
       - name: Run automated pytest suite
         env:
-          DATABASE_URL: sqlite+pysqlite:///:memory:
+          DATABASE_URL: "sqlite+pysqlite:///:memory:"
           JWT_SECRET_KEY: ci-test-only-secret-key-at-least-32-chars
           APP_ENV: test
         run: |
@@ -39,7 +39,7 @@ jobs:
 
       - name: Verify Alembic PostgreSQL migration SQL generation
         env:
-          DATABASE_URL: postgresql+psycopg://ci:ci@localhost:5432/launchpath
+          DATABASE_URL: "postgresql+psycopg://ci:ci@localhost:5432/launchpath"
           JWT_SECRET_KEY: ci-test-only-secret-key-at-least-32-chars
         run: |
           cd backend

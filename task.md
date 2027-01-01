@@ -118,9 +118,9 @@ experiment is run, state that clearly and do not invent metrics.
 -   [ ] List key risks, support needed, and next decisions.
 -   [x] Prepare a final project demo and README *(Humanised `README.md`,
     `.streamlit/config.toml`, root `requirements.txt`, GitHub Actions CI,
-    `docs/DEPLOYMENT.md`, and `docs/FINAL_PROJECT_REPORT.md` complete;
-    live browser screenshots and real-world pilot demo pending local
-    browser/deployment run)*.
+    repository cleanup & hygiene pass, `docs/DEPLOYMENT.md`, and
+    `docs/FINAL_PROJECT_REPORT.md` complete; live browser screenshots
+    and real-world pilot demo pending local browser/deployment run)*.
 
 **Deliverable:** Venture brief, milestone roadmap, pitch deck, and demo.
 

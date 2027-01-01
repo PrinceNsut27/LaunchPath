@@ -211,6 +211,13 @@ awaiting approval before implementation begins:
 -   **Developer-Written README:** Rewrote `README.md` with all 15
     sections in a natural, transparent style without exaggerated claims
     or fabricated screenshots.
+-   **Repository Maintenance & Hygiene Pass:** Audited all 118
+    Git-tracked files (zero secrets or cache artefacts tracked),
+    verified all 15 backend and 5 frontend dependencies are actively
+    used, removed dead Phase 2 placeholder code (`STAGE_METADATA`,
+    `render_stage_placeholder`) and an unused test import
+    (`get_settings`), and validated Docker Compose YAML, GitHub Actions
+    CI YAML, and Streamlit TOML configurations.
 -   **Final Verification:** 30/30 `pytest` tests passing, Python
     `compileall` passing, Streamlit `AppTest` landing-page render
     passing with zero exceptions, and Alembic PostgreSQL offline SQL
