@@ -24,9 +24,9 @@ FONT_SIZE_XS = "12px"
 FONT_SIZE_SM = "14px"
 FONT_SIZE_BASE = "16px"
 FONT_SIZE_LG = "18px"
-FONT_SIZE_XL = "24px"
+FONT_SIZE_XL = "26px"
 FONT_SIZE_2XL = "32px"
-FONT_SIZE_HERO = "46px"
+FONT_SIZE_HERO = "52px"
 
 FONT_WEIGHT_NORMAL = 400
 FONT_WEIGHT_MEDIUM = 500
@@ -86,8 +86,14 @@ def inject_global_theme() -> None:
 
         .block-container {{
             max-width: {CONTENT_MAX_WIDTH};
-            padding-top: {SPACE_8};
+            padding-top: {SPACE_5};
             padding-bottom: {SPACE_12};
+        }}
+
+        /* Hide default Streamlit chrome header padding gap on landing */
+        header[data-testid="stHeader"] {{
+            background-color: transparent;
+            height: 2.2rem;
         }}
 
         h1 {{
@@ -170,19 +176,234 @@ def inject_global_theme() -> None:
         /* Buttons */
         .stButton > button {{
             border-radius: {RADIUS_MD};
-            font-weight: {FONT_WEIGHT_MEDIUM};
+            font-weight: {FONT_WEIGHT_SEMIBOLD};
             font-size: {FONT_SIZE_SM};
+            padding: 0.55rem 1.1rem;
+            transition: all 0.15s ease;
+        }}
+
+        .stButton > button[kind="secondary"] {{
+            background-color: {SURFACE};
+            border: 1px solid {BORDER};
+            color: {NAVY};
+        }}
+
+        .stButton > button[kind="secondary"]:hover {{
+            background-color: {BACKGROUND};
+            border-color: {MUTED};
+            color: {NAVY};
         }}
 
         .stButton > button[kind="primary"] {{
             background-color: {PRIMARY};
-            border-color: {PRIMARY};
+            border: 1px solid {PRIMARY};
             color: {SURFACE};
+            box-shadow: 0 1px 2px rgba(36, 87, 214, 0.2);
         }}
 
         .stButton > button[kind="primary"]:hover {{
             background-color: {PRIMARY_HOVER};
             border-color: {PRIMARY_HOVER};
+            box-shadow: 0 4px 10px rgba(36, 87, 214, 0.24);
+        }}
+
+        /* Homepage SaaS layout classes */
+        .lp-eyebrow {{
+            display: inline-flex;
+            align-items: center;
+            gap: {SPACE_2};
+            background: {PRIMARY}12;
+            color: {PRIMARY};
+            border: 1px solid {PRIMARY}2E;
+            border-radius: 999px;
+            padding: {SPACE_1} {SPACE_3};
+            font-size: {FONT_SIZE_XS};
+            font-weight: {FONT_WEIGHT_SEMIBOLD};
+            margin-bottom: {SPACE_4};
+        }}
+
+        .lp-hero-title {{
+            color: {NAVY};
+            font-size: {FONT_SIZE_HERO};
+            font-weight: {FONT_WEIGHT_BOLD};
+            line-height: 1.08;
+            letter-spacing: -0.035em;
+            margin: 0 0 {SPACE_4} 0;
+            max-width: 580px;
+        }}
+
+        .lp-hero-sub {{
+            color: {TEXT};
+            font-size: 17px;
+            line-height: 1.6;
+            margin: 0 0 {SPACE_6} 0;
+            max-width: 540px;
+        }}
+
+        .lp-section-kicker {{
+            color: {PRIMARY};
+            font-size: {FONT_SIZE_XS};
+            font-weight: {FONT_WEIGHT_SEMIBOLD};
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: {SPACE_2};
+        }}
+
+        .lp-section-title {{
+            color: {NAVY};
+            font-size: {FONT_SIZE_2XL};
+            font-weight: {FONT_WEIGHT_BOLD};
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+            margin: 0 0 {SPACE_2} 0;
+        }}
+
+        .lp-section-sub {{
+            color: {MUTED};
+            font-size: {FONT_SIZE_BASE};
+            line-height: 1.55;
+            margin: 0 0 {SPACE_6} 0;
+            max-width: 680px;
+        }}
+
+        .lp-card {{
+            background: {SURFACE};
+            border: 1px solid {BORDER};
+            border-radius: {RADIUS_LG};
+            padding: {SPACE_5};
+            box-shadow: {SHADOW_CARD};
+            height: 100%;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }}
+
+        .lp-card:hover {{
+            border-color: {PRIMARY}55;
+            box-shadow: {SHADOW_HOVER};
+        }}
+
+        .lp-step-header {{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: {SPACE_3};
+        }}
+
+        .lp-icon-box {{
+            width: 34px;
+            height: 34px;
+            border-radius: {RADIUS_MD};
+            background: {PRIMARY}12;
+            color: {PRIMARY};
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }}
+
+        .lp-step-num {{
+            font-size: {FONT_SIZE_XS};
+            font-weight: {FONT_WEIGHT_SEMIBOLD};
+            color: {MUTED};
+            background: {BACKGROUND};
+            border: 1px solid {BORDER};
+            border-radius: 999px;
+            padding: 2px {SPACE_2};
+        }}
+
+        .lp-card-title {{
+            color: {NAVY};
+            font-size: 15px;
+            font-weight: {FONT_WEIGHT_SEMIBOLD};
+            margin: 0 0 {SPACE_1} 0;
+        }}
+
+        .lp-card-desc {{
+            color: {MUTED};
+            font-size: {FONT_SIZE_SM};
+            line-height: 1.5;
+            margin: 0;
+        }}
+
+        .lp-preview-frame {{
+            background: {SURFACE};
+            border: 1px solid {BORDER};
+            border-radius: {RADIUS_XL};
+            box-shadow: {SHADOW_HOVER};
+            overflow: hidden;
+        }}
+
+        .lp-preview-bar {{
+            background: {BACKGROUND};
+            border-bottom: 1px solid {BORDER};
+            padding: {SPACE_3} {SPACE_5};
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: {SPACE_2};
+        }}
+
+        .lp-preview-body {{
+            padding: {SPACE_5};
+        }}
+
+        .lp-kpi-grid {{
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: {SPACE_3};
+            margin-bottom: {SPACE_5};
+        }}
+
+        .lp-kpi-box {{
+            background: {BACKGROUND};
+            border: 1px solid {BORDER};
+            border-radius: {RADIUS_MD};
+            padding: {SPACE_3} {SPACE_4};
+        }}
+
+        .lp-kpi-label {{
+            color: {MUTED};
+            font-size: {FONT_SIZE_XS};
+            font-weight: {FONT_WEIGHT_MEDIUM};
+            margin-bottom: {SPACE_1};
+        }}
+
+        .lp-kpi-val {{
+            color: {NAVY};
+            font-size: 20px;
+            font-weight: {FONT_WEIGHT_BOLD};
+        }}
+
+        .lp-preview-cols {{
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: {SPACE_4};
+        }}
+
+        .lp-subpanel {{
+            background: {BACKGROUND};
+            border: 1px solid {BORDER};
+            border-radius: {RADIUS_MD};
+            padding: {SPACE_4};
+        }}
+
+        .lp-cta-box {{
+            background: {NAVY};
+            border-radius: {RADIUS_XL};
+            padding: {SPACE_10} {SPACE_8};
+            color: {SURFACE};
+            margin-top: {SPACE_4};
+        }}
+
+        @media (max-width: 900px) {{
+            .lp-hero-title {{ font-size: 36px; }}
+            .lp-kpi-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+            .lp-preview-cols {{ grid-template-columns: 1fr; }}
+        }}
+
+        @media (max-width: 600px) {{
+            .lp-hero-title {{ font-size: 30px; }}
+            .lp-section-title {{ font-size: 24px; }}
+            .lp-kpi-grid {{ grid-template-columns: 1fr; }}
         }}
 
         /* Tabs */

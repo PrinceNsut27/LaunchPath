@@ -51,29 +51,7 @@ def ProgressIndicator(value_pct: float, label: str | None = None) -> None:
     st.progress(min(max(float(value_pct) / 100.0, 0.0), 1.0))
 
 
-# ---- Layout & Navigation Components ----
-def TopNavigation() -> None:
-    """Consistent top bar for unauthenticated landing and auth screens."""
-    col_brand, _, col_login, col_register = st.columns([3.2, 3.0, 1.2, 1.5])
-    with col_brand:
-        st.markdown(
-            f"<div style='font-size:{theme.FONT_SIZE_LG};font-weight:{theme.FONT_WEIGHT_BOLD};"
-            f"color:{theme.NAVY};padding-top:{theme.SPACE_1};'>"
-            f"LaunchPath <span style='font-weight:{theme.FONT_WEIGHT_NORMAL};color:{theme.MUTED};"
-            f"font-size:{theme.FONT_SIZE_SM};'>· From Idea to First Customers</span></div>",
-            unsafe_allow_html=True,
-        )
-    with col_login:
-        if st.button("Sign In", use_container_width=True, key="top_nav_login"):
-            st.session_state["auth_view"] = "login"
-            st.rerun()
-    with col_register:
-        if st.button("Create Account", type="primary", use_container_width=True, key="top_nav_register"):
-            st.session_state["auth_view"] = "register"
-            st.rerun()
-    st.divider()
-
-
+# ---- Layout Headers ----
 def PageHeader(title: str, subtitle: str | None = None) -> None:
     st.title(title)
     if subtitle:
@@ -89,64 +67,6 @@ def ModuleHeader(stage_label: str, title: str, subtitle: str) -> None:
     )
     st.title(title)
     st.caption(subtitle)
-
-
-def AppFooter() -> None:
-    st.divider()
-    st.markdown(
-        f"<div style='color:{theme.MUTED};font-size:{theme.FONT_SIZE_XS};text-align:center;"
-        f"padding:{theme.SPACE_2} 0;'>LaunchPath — Structured Venture-Building Workspace for Student Founders</div>",
-        unsafe_allow_html=True,
-    )
-
-
-# ---- Homepage Components ----
-def HeroSection() -> None:
-    st.markdown(
-        f"<div style='font-size:{theme.FONT_SIZE_HERO};font-weight:{theme.FONT_WEIGHT_BOLD};"
-        f"color:{theme.NAVY};line-height:1.12;letter-spacing:-0.03em;margin-bottom:{theme.SPACE_4};'>"
-        f"Move from an early idea to your first customers.</div>",
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        f"<p style='font-size:{theme.FONT_SIZE_BASE};color:{theme.TEXT};margin-bottom:{theme.SPACE_6};'>"
-        "LaunchPath is a structured workspace for student founders and early-stage teams. "
-        "Organise customer interviews, market research, business model assumptions, MVP priorities, "
-        "acquisition experiments, and basic unit economics in one place—while keeping verified "
-        "evidence clearly separated from assumptions.</p>",
-        unsafe_allow_html=True,
-    )
-    cta1, cta2, _ = st.columns([1.2, 1.2, 1.0])
-    with cta1:
-        if st.button("Start a Workspace", type="primary", use_container_width=True, key="hero_primary_cta"):
-            st.session_state["auth_view"] = "register"
-            st.rerun()
-    with cta2:
-        if st.button("Sign In", use_container_width=True, key="hero_secondary_cta"):
-            st.session_state["auth_view"] = "login"
-            st.rerun()
-
-
-def WorkflowStageCard(title: str, description: str) -> None:
-    with st.container(border=True):
-        st.markdown(f"#### {title}")
-        st.write(description)
-
-
-def WorkflowOverview() -> None:
-    with st.container(border=True):
-        st.markdown("#### Guided 7-Stage Workflow")
-        st.markdown(
-            """
-            1. **Customer Discovery** — Problem statement, personas, pain points, and interview notes.
-            2. **Market Research** — Industry analysis, competitors, and bottom-up TAM / SAM / SOM.
-            3. **Business Model Canvas** — All 9 building blocks tagged by evidence status.
-            4. **MVP Planner** — Feature backlog with an Impact-vs-Effort prioritisation matrix.
-            5. **Go-To-Market & Experiments** — Acquisition channels and a 6-stage funnel tracker.
-            6. **Unit Economics** — Editable CAC, LTV, burn, runway, and 3-scenario projections.
-            7. **Incubation & Venture Brief** — 30/60/90 milestones, blockers, mentor notes, and export.
-            """
-        )
 
 
 # ---- Dashboard Components ----

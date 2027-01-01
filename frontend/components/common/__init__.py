@@ -1,13 +1,22 @@
 """Reusable LaunchPath UI component primitives built on frontend/theme.py."""
 
+from components.common.homepage import (
+    AppFooter,
+    FeatureSection,
+    FinalCTA,
+    FounderValueSection,
+    HeroSection,
+    ProductPreview,
+    TopNavigation,
+    WorkflowSection,
+    WorkflowStageCard,
+)
 from components.common.ui import (
     AnalyticsChart,
-    AppFooter,
     DataTable,
     EmptyState,
     ErrorAlert,
     FunnelChart,
-    HeroSection,
     KPIGrid,
     MetricCard,
     MilestoneCard,
@@ -17,11 +26,8 @@ from components.common.ui import (
     ProgressIndicator,
     StatusBadge,
     SuccessAlert,
-    TopNavigation,
     WarningAlert,
     WelcomeHeader,
-    WorkflowOverview,
-    WorkflowStageCard,
 )
 
 __all__ = [
@@ -30,6 +36,9 @@ __all__ = [
     "DataTable",
     "EmptyState",
     "ErrorAlert",
+    "FeatureSection",
+    "FinalCTA",
+    "FounderValueSection",
     "FunnelChart",
     "HeroSection",
     "KPIGrid",
@@ -39,11 +48,12 @@ __all__ = [
     "PageHeader",
     "PendingTasksPanel",
     "ProgressIndicator",
+    "ProductPreview",
     "StatusBadge",
     "SuccessAlert",
     "TopNavigation",
     "WarningAlert",
     "WelcomeHeader",
-    "WorkflowOverview",
+    "WorkflowSection",
     "WorkflowStageCard",
 ]
